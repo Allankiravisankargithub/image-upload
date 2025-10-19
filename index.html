@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 50px;">
+        <input type="file" accept="image/*">
+    <img class="content" style="height: 350px; width:350px;">
+    </div>
+
+    <script>
+        let fileinput = document.querySelector("input")
+        let content = document.querySelector(".content")
+
+        fileinput.addEventListener("change",()=>{
+            let file = fileinput.files[0]
+            let fr = new FileReader()
+            fr.readAsDataURL(file)
+            fr.addEventListener('load',()=>{
+                content.src=fr.result
+            })
+        })
+    </script>
+</body>
+</html>
